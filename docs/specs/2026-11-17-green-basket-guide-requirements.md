@@ -191,9 +191,9 @@ Rule for the inaccessible mode: it renders pixel-identical to the accessible mod
 | ID | Requirement | Priority |
 |---|---|---|
 | GD-1 | A guide toggle button is in the shell. The panel opens as a non-modal flyout (`aside` with label "Accessibility guide") on desktop, so the page stays usable while the guide is open. | P1 |
-| GD-2 | On narrow screens the panel becomes a full-height sheet. Whether it is modal on mobile is decided in Figma, and the decision and its reasons get documented in the guide itself. | P1 |
+| GD-2 | Below 960px the panel becomes a non-modal bottom sheet (about 55% height by default; peek / half / full via a "Resize guide" button, so dragging is never required). Its top bar holds the version switch while the floating dock is hidden. Decided 2026-11-22: non-modal, matching desktop. | P1 |
 | GD-3 | Open/closed state and the selected entry persist across routes and mode switches. | P1 |
-| GD-4 | The panel can be closed with its close button, the toggle, or Escape (when focus is inside it). Focus returns to the toggle. | P1 |
+| GD-4 | Opening the guide moves focus to the panel heading (the page name, `h2` with `tabindex="-1"`). The panel closes with its close button, the toggle, or Escape (when focus is inside it); focus returns to the toggle. Decided 2026-11-22. | P1 |
 | GD-5 | The panel resizes or collapses on desktop, so it never covers content the user is trying to inspect. | P2 |
 
 ### Contextual contents
@@ -270,6 +270,10 @@ Designed in the Green Basket Figma file using the migrated tokens and components
 Phases 0–1 are a launchable first release on their own: today's home page plus the switch and guide.
 
 ---
+
+## Phase 1 design (2026-11-22)
+
+Designed in the Green Basket Figma file: A11yFox-branded shell ("Shell" variable collection with Light/Dark, Shell/* text styles and components), a floating bottom-center dock, a 400px guide panel that pushes the store, a topic list, a mode-aware entry view with highlight and tour, and a mobile bottom sheet. Behavior notes live next to the screens. Still open: how to name the version switch on compact screens, where the visible "Version" legend doesn't fit.
 
 ## Open questions
 
