@@ -1,0 +1,23 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 0;
+  width: 480px;
+  max-width: calc(100vw - var(--space-8));
+  box-shadow: var(--shadow-modal);
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.panel {
+  position: relative;
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}

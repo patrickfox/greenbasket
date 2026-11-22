@@ -1,0 +1,16 @@
+.main {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-10) var(--page-padding);
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  margin-bottom: var(--space-4);
+}
+
+.link {
+  color: var(--color-primary);
+  text-decoration: underline;
+}

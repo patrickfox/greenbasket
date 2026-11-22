@@ -1,0 +1,96 @@
+/* Shell styles deliberately use a neutral look, not the store brand, so the
+   demo controls read as separate from the store being demonstrated. */
+.bar {
+  background: var(--color-gray-900);
+  color: var(--color-white);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-2) var(--page-padding);
+  min-height: 48px;
+}
+
+.title {
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+}
+
+.subtitle {
+  font-weight: 400;
+  color: var(--color-gray-300);
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border: 0;
+}
+
+.legend {
+  float: left;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.options {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--color-gray-400);
+  border-radius: var(--radius-full);
+}
+
+.option {
+  position: relative;
+  display: flex;
+}
+
+/* The native radio stays in place (and keyboard/AT operable); it's visually
+   replaced by the pill below. */
+.radio {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.optionLabel {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.radio:checked + .optionLabel {
+  background: var(--color-white);
+  color: var(--color-gray-900);
+}
+
+.radio:focus-visible + .optionLabel {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .radio:checked + .optionLabel {
+    outline: 2px solid CanvasText;
+  }
+}
+
+.notice {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: #e8a030;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}

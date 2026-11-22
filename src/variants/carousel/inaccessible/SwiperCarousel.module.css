@@ -1,0 +1,41 @@
+.root {
+  position: relative;
+}
+
+.swiper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.slide {
+  width: auto !important;
+}
+
+/* Override Swiper navigation button styles to match Green Basket design */
+.root :global(.swiper-button-prev),
+.root :global(.swiper-button-next) {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-primary);
+  background: var(--color-primary);
+  box-shadow: var(--shadow-card);
+  top: 50%;
+}
+
+.root :global(.swiper-button-prev::after),
+.root :global(.swiper-button-next::after) {
+  font-size: 14px;
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+.root :global(.swiper-button-prev:hover),
+.root :global(.swiper-button-next:hover) {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.root :global(.swiper-button-disabled) {
+  opacity: 0.3;
+}
