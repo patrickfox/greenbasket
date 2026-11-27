@@ -275,6 +275,10 @@ Phases 0–1 are a launchable first release on their own: today's home page plus
 
 Designed in the Green Basket Figma file: A11yFox-branded shell ("Shell" variable collection with Light/Dark, Shell/* text styles and components), a floating bottom-center dock, a 400px guide panel that pushes the store, a topic list, a mode-aware entry view with highlight and tour, and a mobile bottom sheet. Behavior notes live next to the screens. Still open: how to name the version switch on compact screens, where the visible "Version" legend doesn't fit.
 
+### Guide interaction decisions
+
+- **Q1 · Topics inside the sign-in dialog (2026-11-26): prepare, open, debrief.** The entry lists short numbered things to try and an "Open the dialog" button that opens the real dialog. The guide stays inert while the modal is open (that pause is itself a lesson); when the dialog closes, focus returns to the button in the guide and the entry shows what you should have noticed. Tabs and Forms & validation are sub-topics of "Sign in dialog", each opening the dialog on the right tab. The tour stops at dialog topics and offers the Open button instead of opening the dialog itself. In the inaccessible version the entry points out that a screen reader can still reach the guide behind the open dialog, because nothing outside it is inert. Rejected: moving the guide inside the `<dialog>` (changes what's taught) and a static annotated preview (a copy to keep in sync).
+
 ## Open questions
 
 - **Q1. Repo name:** the domain is greenbasket.a11yfox.com (decided 2026-11-20). Repo name still to confirm: `greenbasket` to match the domain?
