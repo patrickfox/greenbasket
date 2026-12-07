@@ -19,7 +19,7 @@ The next version turns it into a standalone teaching tool:
 |---|---|
 | New repo | Fresh repo with copied code. `accessu-demo` stays frozen as the talk artifact. |
 | Mode switch | One global switch, same URL. State persists across the switch. |
-| Stack | React + Vite + TypeScript + React Router. Guide content in MDX. |
+| Stack | React + Vite + TypeScript + React Router. Guide content in plain Markdown with fixed conventions (changed from MDX on 2026-12-07; see Entry format). |
 | Hosting | Its own Vercel project at **greenbasket.a11yfox.com**. |
 | Category page | In scope (PG-8). Mega menu links lead to real category pages. |
 | Code view | Excerpts are pulled from the real source at build time (see 2.4, section 7). |
@@ -86,7 +86,7 @@ src/
     product-card/
     tabs/ ...
   components/     shared, mode-independent pieces
-  content/guide/  one MDX file per guide topic
+  content/guide/  one Markdown file per guide topic
   data/           products, navigation, checkout options
 ```
 
@@ -204,23 +204,45 @@ Rule for the inaccessible mode: it renders pixel-identical to the accessible mod
 | GD-7 | Page-wide topics (landmarks, headings, page title, skip link) are listed first on every page. | P1 |
 | GD-8 | An "All topics" index links to every topic, including ones not on the current page, with a link to the page where each topic can be seen. | P2 |
 
-### Entry content (MDX, one file per topic)
+### Entry content (Markdown, one file per topic)
 
 Each entry has these sections. Sections marked *mode-aware* show different content depending on the current mode.
 
 1. **What it is:** one short paragraph.
 2. **Requirements:** a must-have checklist. Each item is tagged *Design*, *Dev*, or *Both* and linked to WCAG 2.2 success criteria and the APG pattern where one exists.
-3. **What's broken here** *(mode-aware)*: in inaccessible mode, the specific failures on this page. In accessible mode, what the implementation does right. Written as one note per page the topic appears on (`<OnPage page="…">`); the guide shows the current page's note (Q6, decided 2026-12-01). Each note is a list, one failure or fix per item (Q9, decided 2026-12-07).
+3. **What's broken here** *(mode-aware)*: in inaccessible mode, the specific failures on this page. In accessible mode, what the implementation does right. Written as one note per page the topic appears on (a `### <Page name> page` heading; see Entry format); the guide shows the current page's note (Q6, decided 2026-12-01). Each note is a list, one failure or fix per item (Q9, decided 2026-12-07).
 4. **Common mistakes:** separate lists for designers and developers.
 5. **How to test:** keyboard steps and a checklist for a quick automated plus manual check.
 6. **Screen reader notes:** written only by Patrick. Each note records the assistive technology, browser, and versions tested, the page tested on, plus the test date. Until a note exists the section shows "Not yet tested" rather than placeholder output.
 7. **Code** *(mode-aware)*: excerpts of the real implementation for each mode, pulled from the source at build time so they never drift from the code.
    - Source files mark excerpt regions with comments: `// guide:start tabs/keyboard` … `// guide:end`, and `{/* guide:… */}` in JSX.
-   - A Vite plugin extracts the regions into a generated module. MDX entries reference them by id: `<Code id="tabs/keyboard" />`. The plugin strips the marker comments and dedents the code.
+   - A Vite plugin extracts the regions into a generated module. Entries reference them by id with an empty fenced block whose info string is `excerpt <id>`, e.g. ```` ```excerpt tabs/keyboard ````. The plugin strips the marker comments and dedents the code.
    - Lines can be flagged for emphasis with `// guide:mark` (rendered as highlighted lines). Emphasis must not rely on color alone.
-   - The build fails if an MDX entry references a region that doesn't exist, or if a region is defined but never used.
+   - The build fails if an entry references a region that doesn't exist, or if a region is defined but never used.
 
 Frontmatter: `id`, `title`, `wcag: []`, `apg`, `audiences: [design, dev]`, `pages: []`, `status: draft|reviewed`.
+
+### Entry format (decided 2026-12-07)
+
+Entries are plain Markdown (CommonMark plus GitHub tables and task lists) with no JSX, so they open cleanly in a Notion-style editor. The structure comes from fixed headings and line patterns, which a build-time parser turns into the entry view. `src/content/guide/mega-menu.md` is the reference example.
+
+- **Sections:** `##` headings with the exact names of the seven sections above, in that order.
+- **Requirements:** one list item each, starting with `Design:`, `Dev:` or `Both:` and ending with the criteria in parentheses, e.g. `(WCAG 2.4.3)`, or `(APG)` for pattern guidance that isn't a WCAG criterion.
+- **Page notes (section 3):** a `### <Page name> page` heading for each page in the frontmatter `pages` list, each with `#### Inaccessible version` and `#### Accessible version` lists, one failure or fix per item (Q9).
+- **Common mistakes:** `### Designers` and `### Developers` lists.
+- **How to test:** `### Keyboard` as a numbered list and `### Checklist` as a task list.
+- **Screen reader notes:** one `###` heading per test session: assistive technology, browser, versions, page and date. With none, the section reads "Not yet tested."
+- **Code:** `### Inaccessible version` and `### Accessible version`, each with one or more `excerpt` fences.
+
+The build fails when a section is missing or out of order, a listed page has no note (or a note's page isn't listed), a requirement has no tag or no criterion, a WCAG number isn't a real 2.2 success criterion, an excerpt id doesn't exist, or a screen reader note heading is missing a field. This replaces the `<OnPage>` and `<Code>` components named in earlier decisions (Q6); what those decisions say about content is unchanged.
+
+### Authoring workflow (decided 2026-12-07)
+
+- **Editor:** Patrick writes in VS Code with the SlashMD extension (block-based, Notion-style editing that saves plain Markdown). Claude drafts in the same files.
+- **Live preview:** with the dev server running, saving an entry updates the open guide entry next to the real component, in both versions.
+- **Scaffold:** `npm run new-topic <id>` creates an entry with the frontmatter, every section heading and a page note for each listed page.
+- **Content status:** a dev-only page lists every topic with each section's state (missing, draft, reviewed; screen reader notes tested or not), so remaining work is visible at a glance.
+- **Checks:** the parser rules above run in the build and in CI.
 
 ### On-page features
 
