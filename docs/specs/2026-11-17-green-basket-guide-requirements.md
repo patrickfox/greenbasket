@@ -317,4 +317,4 @@ Designed in the Green Basket Figma file: A11yFox-branded shell ("Shell" variable
 - **Q4. Analytics:** none at all, or privacy-friendly page counts (e.g. Vercel Analytics)?
 - **Q5. Link from the old demo:** add a "this demo has a new home" banner to the frozen v1/v2 pages once the new site launches?
 - **Q6. Licensing:** open-source the code (MIT?) and license the guide content separately (CC BY?)?
-- **Q7. Task tracking:** keep the backlog in the Notion "Demo Issues" page, or use GitHub issues in the new repo?
+- ~~Q7. Task tracking~~: the backlog lives in GitHub issues in `patrickfox/greenbasket`, not the Notion "Demo Issues" page (decided 2026-12-10).
