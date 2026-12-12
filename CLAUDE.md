@@ -5,6 +5,7 @@ A fake grocery store that teaches accessibility. Every component has an accessib
 - Spec and roadmap: `docs/specs/2026-11-17-green-basket-guide-requirements.md`. Record decisions in its "Guide interaction decisions" section.
 - Design source: Figma file `PNX8c7BKlSViPo9EhTYZeV` (store screens, A11yFox guide shell, "🧭 Guide" page). New UI is designed in Figma first.
 - Live: https://greenbasket.a11yfox.com (Vercel, auto-deploys from `main`).
+- Backlog: GitHub issues in `patrickfox/greenbasket` (public). File and manage them with the ghissue skill.
 
 ## Rules
 

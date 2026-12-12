@@ -53,7 +53,7 @@ The next version turns it into a standalone teaching tool:
 
 ## 1.1 New repository
 
-- **Name:** placeholder `green-basket-guide` (open question Q1; the domain is decided, the repo name isn't).
+- **Name:** `greenbasket`, matching the domain (Q1, decided 2026-12-12).
 - **Visibility:** public, matching the demos (open question Q6 covers the license).
 - **Scaffold:** a fresh Vite React-TS template, then copy the source in. No history is carried over. The first commit message points back to `patrickfox/accessu-demo` at the commit it was copied from.
 
@@ -311,7 +311,7 @@ Designed in the Green Basket Figma file: A11yFox-branded shell ("Shell" variable
 
 ## Open questions
 
-- **Q1. Repo name:** the domain is greenbasket.a11yfox.com (decided 2026-11-20). Repo name still to confirm: `greenbasket` to match the domain?
+- ~~Q1. Repo name~~: `patrickfox/greenbasket`, matching the domain greenbasket.a11yfox.com (decided 2026-12-12).
 - ~~Q2. Category page~~: in scope as P1 (decided 2026-11-20).
 - ~~Q3. Code view source~~: pulled from source with marker comments (decided 2026-11-20).
 - **Q4. Analytics:** none at all, or privacy-friendly page counts (e.g. Vercel Analytics)?
