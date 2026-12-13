@@ -22,7 +22,7 @@ A fake grocery store that teaches accessibility. Every component has an accessib
 
 - `src/variants/<id>/{accessible,inaccessible}/` with `src/variants/registry.ts` (`useVariant`)
 - `src/mode/ModeProvider` (URL > localStorage > default)
-- `src/shell/` (temporary `ShellBar`; Phase 1 replaces it with the floating dock)
+- `src/shell/` (`Dock`: the floating demo controls; the guide panel joins it in Phase 1)
 
 ## Commands
 

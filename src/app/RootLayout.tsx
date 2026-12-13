@@ -1,12 +1,12 @@
 import { Outlet } from 'react-router';
 import { ModeProvider } from '../mode/ModeProvider';
-import { ShellBar } from '../shell/ShellBar';
+import { Dock } from '../shell/Dock';
 
 export function RootLayout() {
   return (
     <ModeProvider>
-      <ShellBar />
       <Outlet />
+      <Dock />
     </ModeProvider>
   );
 }

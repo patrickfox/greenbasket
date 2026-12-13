@@ -64,3 +64,13 @@ ol {
   white-space: nowrap;
   border: 0;
 }
+
+/* Keep the floating dock from covering the end of the page or a focused
+   element (WCAG 2.4.11). */
+html {
+  scroll-padding-bottom: calc(var(--dock-height) + var(--dock-offset));
+}
+
+body {
+  padding-bottom: calc(var(--dock-height) + var(--dock-offset));
+}

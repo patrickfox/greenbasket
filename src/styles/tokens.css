@@ -53,6 +53,27 @@
   --header-nav-height: 48px;
   --page-width: 1440px;
   --page-padding: var(--space-10);
+
+  /* Shell (A11yFox demo controls and guide). Figma "Shell" collection, Light.
+     Never used by the store, so the two versions stay pixel-identical. */
+  --font-family-shell: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif;
+  --shell-accent: #8c3c1f;
+  --shell-on-accent: #f4efe6;
+  --dock-bg: #1e1b17;
+  --dock-text: #f4efe6;
+  --dock-text-muted: #a8997f;
+  --dock-selected-bg: #f4efe6;
+  --dock-selected-text: #1e1b17;
+  --dock-warn: #c9963d;
+  --shadow-dock: 0 1px 3px #1e1b1733, 0 8px 24px #1e1b1747;
+  --dock-height: 53px;
+  --dock-offset: var(--space-6);
+}
+
+@media (max-width: 479.98px) {
+  :root {
+    --dock-offset: var(--space-4);
+  }
 }
 
 @media (max-width: 768px) {

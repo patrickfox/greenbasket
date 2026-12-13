@@ -72,6 +72,50 @@ test.describe('mode switch', () => {
   });
 });
 
+test.describe('dock', () => {
+  test('is a labelled region with the version switch and the Guide button', async ({ page }) => {
+    await page.goto('/');
+    const dock = page.getByRole('region', { name: 'Demo controls' });
+    await expect(dock).toBeVisible();
+    await expect(dock.getByRole('group', { name: 'Version' })).toBeVisible();
+    await expect(dock.getByRole('button', { name: 'Guide' })).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('stays in view at the bottom of the page while scrolling', async ({ page }) => {
+    await page.goto('/');
+    const dock = page.getByRole('region', { name: 'Demo controls' });
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(dock).toBeInViewport();
+  });
+
+  test('keeps the group name on compact screens', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await expect(page.getByRole('group', { name: 'Version' })).toBeVisible();
+    await expect(page.getByRole('radio', { name: 'Inaccessible' })).toBeInViewport();
+  });
+
+  test('fits at 320px without the switch overlapping the Guide button', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/?mode=inaccessible');
+    const dock = await page.getByRole('region', { name: 'Demo controls' }).boundingBox();
+    const radio = await page.getByRole('radio', { name: 'Inaccessible' }).boundingBox();
+    const guide = await page.getByRole('button', { name: 'Guide' }).boundingBox();
+    expect(dock!.x).toBeGreaterThanOrEqual(0);
+    expect(dock!.x + dock!.width).toBeLessThanOrEqual(320);
+    expect(radio!.x + radio!.width).toBeLessThanOrEqual(guide!.x);
+  });
+
+  test('Guide button toggles aria-expanded', async ({ page }) => {
+    await page.goto('/');
+    const guide = page.getByRole('button', { name: 'Guide' });
+    await guide.click();
+    await expect(guide).toHaveAttribute('aria-expanded', 'true');
+    await guide.click();
+    await expect(guide).toHaveAttribute('aria-expanded', 'false');
+  });
+});
+
 test('unknown routes show a not-found page', async ({ page }) => {
   await page.goto('/no-such-page');
   await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
