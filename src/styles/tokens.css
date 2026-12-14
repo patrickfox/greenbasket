@@ -71,6 +71,13 @@
   --guide-width: 400px;
   /* The dock and the sheet bar keep one set of colors in both themes. */
   --dock-accent: #8c3c1f;
+  --shell-border-strong: #8c8273;
+  --shell-success: #2f5740;
+  --shell-success-soft: #ebebe3;
+  --highlight-ring: #8c3c1f;
+  --highlight-ring-inner: #fbf8f1;
+  --highlight-label-bg: #8c3c1f;
+  --highlight-label-text: #f4efe6;
   --dock-bg: #1e1b17;
   --dock-text: #f4efe6;
   --dock-text-muted: #a8997f;
@@ -112,5 +119,7 @@
     --shell-text-muted: #a8997f;
     --shell-accent: #d4734f;
     --shell-on-accent: #1a1612;
+    --shell-success: #6fa482;
+    --shell-success-soft: #292820;
   }
 }

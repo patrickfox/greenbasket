@@ -11,7 +11,7 @@ export function NavBar({ MegaMenu, megaMenuProps, onSignInClick }: NavBarProps) 
   return (
     <nav className={styles.navBar} aria-label="Main">
       <div className={styles.inner}>
-        <div className={styles.navLeft}>
+        <div className={styles.navLeft} data-guide-target="mega-menu">
           <MegaMenu {...megaMenuProps} />
         </div>
         <div className={styles.navRight}>
@@ -19,6 +19,7 @@ export function NavBar({ MegaMenu, megaMenuProps, onSignInClick }: NavBarProps) 
             type="button"
             className={styles.navAction}
             onClick={onSignInClick}
+            data-guide-target="sign-in-dialog"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />

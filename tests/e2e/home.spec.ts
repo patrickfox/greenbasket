@@ -169,6 +169,73 @@ test.describe('guide panel (desktop)', () => {
   });
 });
 
+test.describe('guide topics and tour', () => {
+  async function openGuide(page: import('@playwright/test').Page) {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Guide', exact: true }).click();
+    return page.getByRole('complementary', { name: 'Accessibility guide' });
+  }
+
+  test('lists the page topics in an ordered list', async ({ page }) => {
+    const guide = await openGuide(page);
+    const list = guide.getByRole('list', { name: 'On this page' });
+    await expect(list.getByRole('button')).toHaveCount(10);
+    await expect(list.getByRole('button').first()).toHaveAccessibleName(/^Landmarks/);
+  });
+
+  test('selecting a topic opens its entry, highlights it and focuses the heading', async ({ page }) => {
+    const guide = await openGuide(page);
+    await guide.getByRole('button', { name: /^Mega menu/ }).click();
+    await expect(guide.getByRole('heading', { level: 2, name: 'Mega menu' })).toBeFocused();
+    await expect(page.locator('[class*="ring"][aria-hidden="true"]')).toBeVisible();
+  });
+
+  test('"Move focus to" focuses the component and keeps the guide open', async ({ page }) => {
+    const guide = await openGuide(page);
+    await guide.getByRole('button', { name: /^Mega menu/ }).click();
+    await guide.getByRole('button', { name: 'Move focus to the mega menu' }).click();
+    await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('button').first()).toBeFocused();
+    await expect(guide).toBeVisible();
+  });
+
+  test('the tour announces each step and keeps focus on its buttons', async ({ page }) => {
+    const guide = await openGuide(page);
+    await guide.getByRole('button', { name: 'Start tour' }).click();
+    const next = guide.getByRole('button', { name: 'Next' });
+    await expect(next).toBeFocused();
+    await expect(page.getByRole('status')).toHaveText('Landmarks, 1 of 10');
+    await expect(guide.getByRole('button', { name: 'Previous' })).toHaveAttribute('aria-disabled', 'true');
+    await next.press('Enter');
+    await expect(page.getByRole('status')).toHaveText('Headings, 2 of 10');
+    await expect(next).toBeFocused();
+  });
+
+  test('All topics returns to the list with focus on the topic', async ({ page }) => {
+    const guide = await openGuide(page);
+    await guide.getByRole('button', { name: /^Carousel/ }).click();
+    await guide.getByRole('button', { name: 'All topics' }).click();
+    const item = guide.getByRole('button', { name: /^Carousel/ });
+    await expect(item).toBeFocused();
+    await expect(item).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('switching versions keeps the entry open', async ({ page }) => {
+    const guide = await openGuide(page);
+    await guide.getByRole('button', { name: /^Product card/ }).click();
+    await page.getByRole('radio', { name: 'Inaccessible' }).check();
+    await expect(guide.getByRole('heading', { level: 2, name: 'Product card' })).toBeVisible();
+    await expect(page.locator('[class*="ring"][aria-hidden="true"]')).toBeVisible();
+  });
+
+  test('has no axe violations with an entry and highlight showing', async ({ page }) => {
+    const guide = await openGuide(page);
+    await guide.getByRole('button', { name: /^Mega menu/ }).click();
+    await expect(guide.getByRole('heading', { level: 2, name: 'Mega menu' })).toBeFocused();
+    const violations = await axeViolations(page);
+    expect(summarize(violations), JSON.stringify(violations, null, 2)).toEqual([]);
+  });
+});
+
 test.describe('guide sheet (mobile)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
