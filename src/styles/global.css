@@ -74,3 +74,16 @@ html {
 body {
   padding-bottom: calc(var(--dock-height) + var(--dock-offset));
 }
+
+/* From 960px the open guide panel pushes the store narrower; nothing is
+   covered (GuidePanel sets data-guide-open). The dock re-centers over the
+   store through the same inset. */
+@media (min-width: 960px) {
+  html[data-guide-open] {
+    --guide-inset: var(--guide-width);
+  }
+
+  body {
+    padding-right: var(--guide-inset, 0px);
+  }
+}

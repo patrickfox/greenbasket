@@ -1,0 +1,181 @@
+/* Figma: "Guide panel (aside)" 26:1099, "Guide sheet (aside)" 30:2880,
+   Shell/Panel Header 25:64. Guide surfaces use the shell/* tokens, which
+   follow prefers-color-scheme (Q8). */
+.panel {
+  position: fixed;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  background: var(--shell-bg);
+  color: var(--shell-text);
+  color-scheme: light dark;
+  font-family: var(--font-family-shell);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.sheetBar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  background: var(--dock-bg);
+  color: var(--dock-text);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.resize {
+  display: flex;
+  padding: var(--space-1) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  cursor: pointer;
+}
+
+.grip {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--dock-text-muted);
+}
+
+.sheetControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.sheetClose,
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sheetClose,
+.resize {
+  color: var(--dock-text);
+}
+
+.resize:focus-visible,
+.sheetClose:focus-visible {
+  outline: 2px solid var(--dock-text);
+  outline-offset: 2px;
+}
+
+.close:focus-visible,
+.title:focus-visible {
+  outline: 2px solid var(--shell-accent);
+  outline-offset: 2px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--shell-border);
+  background: var(--shell-surface);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  color: var(--shell-text-muted);
+  font-family: var(--font-family-shell-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--shell-text);
+  font-family: var(--font-family-shell-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* ---- Desktop: 400px panel on the right ---- */
+@media (min-width: 960px) {
+  .panel {
+    inset: 0 0 0 auto;
+    width: var(--guide-width);
+    border-left: 1px solid var(--shell-border);
+  }
+
+  .sheetBar {
+    display: none;
+  }
+}
+
+/* ---- Below 960px: non-modal bottom sheet ---- */
+@media (max-width: 959.98px) {
+  .panel {
+    inset: auto 0 0;
+    height: 57dvh;
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+    box-shadow: var(--shadow-sheet);
+  }
+
+  .panel[data-size='peek'] {
+    height: auto;
+  }
+
+  .panel[data-size='full'] {
+    height: calc(100dvh - var(--space-6));
+  }
+
+  .panel[data-size='peek'] .body {
+    display: none;
+  }
+
+  .close {
+    display: none;
+  }
+}
+
+/* The sheet header is tighter and has no bottom rule (Figma 30:2894). */
+@media (max-width: 959.98px) {
+  .header {
+    gap: 2px;
+    padding: var(--space-4) var(--space-5) var(--space-2);
+    border-bottom: 0;
+    background: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .panel {
+    border: 1px solid CanvasText;
+  }
+}

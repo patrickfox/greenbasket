@@ -19,6 +19,14 @@ test.describe('home page', () => {
   });
 });
 
+test('carousel arrows keep their names after a resize', async ({ page }) => {
+  await page.goto('/');
+  await page.setViewportSize({ width: 1100, height: 900 });
+  await page.waitForTimeout(300);
+  await expect(page.getByRole('button', { name: 'Next Fresh Fruits' })).toBeAttached();
+  await expect(page.getByRole('button', { name: 'Previous Fresh Fruits' })).toBeAttached();
+});
+
 test.describe('mode switch', () => {
   test('defaults to accessible with a clean URL', async ({ page }) => {
     await page.goto('/');
@@ -78,7 +86,7 @@ test.describe('dock', () => {
     const dock = page.getByRole('region', { name: 'Demo controls' });
     await expect(dock).toBeVisible();
     await expect(dock.getByRole('group', { name: 'Version' })).toBeVisible();
-    await expect(dock.getByRole('button', { name: 'Guide' })).toHaveAttribute('aria-expanded', 'false');
+    await expect(dock.getByRole('button', { name: 'Guide', exact: true })).toHaveAttribute('aria-expanded', 'false');
   });
 
   test('stays in view at the bottom of the page while scrolling', async ({ page }) => {
@@ -100,19 +108,104 @@ test.describe('dock', () => {
     await page.goto('/?mode=inaccessible');
     const dock = await page.getByRole('region', { name: 'Demo controls' }).boundingBox();
     const radio = await page.getByRole('radio', { name: 'Inaccessible' }).boundingBox();
-    const guide = await page.getByRole('button', { name: 'Guide' }).boundingBox();
+    const guide = await page.getByRole('button', { name: 'Guide', exact: true }).boundingBox();
     expect(dock!.x).toBeGreaterThanOrEqual(0);
     expect(dock!.x + dock!.width).toBeLessThanOrEqual(320);
     expect(radio!.x + radio!.width).toBeLessThanOrEqual(guide!.x);
   });
 
-  test('Guide button toggles aria-expanded', async ({ page }) => {
+  test('Guide button controls the guide', async ({ page }) => {
     await page.goto('/');
-    const guide = page.getByRole('button', { name: 'Guide' });
+    const guide = page.getByRole('button', { name: 'Guide', exact: true });
+    await expect(guide).toHaveAttribute('aria-controls', 'guide');
     await guide.click();
     await expect(guide).toHaveAttribute('aria-expanded', 'true');
     await guide.click();
     await expect(guide).toHaveAttribute('aria-expanded', 'false');
+  });
+});
+
+test.describe('guide panel (desktop)', () => {
+  test('opening moves focus to the panel heading', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Guide', exact: true }).click();
+    const panel = page.getByRole('complementary', { name: 'Accessibility guide' });
+    await expect(panel).toBeVisible();
+    await expect(panel.getByRole('heading', { level: 2, name: 'Home page' })).toBeFocused();
+  });
+
+  test('Escape closes it and returns focus to the Guide button', async ({ page }) => {
+    await page.goto('/');
+    const guide = page.getByRole('button', { name: 'Guide', exact: true });
+    await guide.click();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('complementary', { name: 'Accessibility guide' })).toBeHidden();
+    await expect(guide).toBeFocused();
+    await expect(guide).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('the close button returns focus to the Guide button', async ({ page }) => {
+    await page.goto('/');
+    const guide = page.getByRole('button', { name: 'Guide', exact: true });
+    await guide.click();
+    await page.getByRole('button', { name: 'Close guide' }).click();
+    await expect(guide).toBeFocused();
+  });
+
+  test('pushes the store narrower instead of covering it', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Guide', exact: true }).click();
+    const header = await page.locator('header').first().boundingBox();
+    const panel = await page.getByRole('complementary', { name: 'Accessibility guide' }).boundingBox();
+    expect(header!.x + header!.width).toBeLessThanOrEqual(panel!.x);
+  });
+
+  test('has no axe violations while open', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Guide', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 2, name: 'Home page' })).toBeFocused();
+    const violations = await axeViolations(page);
+    expect(summarize(violations), JSON.stringify(violations, null, 2)).toEqual([]);
+  });
+});
+
+test.describe('guide sheet (mobile)', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('replaces the dock and carries its own version switch', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Guide', exact: true }).click();
+    const sheet = page.getByRole('complementary', { name: 'Accessibility guide' });
+    await expect(page.getByRole('region', { name: 'Demo controls' })).toBeHidden();
+    await sheet.getByRole('radio', { name: 'Inaccessible' }).check();
+    await expect(page).toHaveURL(/\?mode=inaccessible$/);
+    await expect(sheet.getByRole('radio', { name: 'Inaccessible' })).toBeFocused();
+  });
+
+  test('resizes with a button, without dragging', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Guide', exact: true }).click();
+    const sheet = page.getByRole('complementary', { name: 'Accessibility guide' });
+    const half = (await sheet.boundingBox())!.height;
+    await sheet.getByRole('button', { name: 'Resize guide' }).click();
+    await expect(page.getByRole('status')).toHaveText('Guide full height.');
+    expect((await sheet.boundingBox())!.height).toBeGreaterThan(half);
+  });
+
+  test('closing returns focus to the Guide button', async ({ page }) => {
+    await page.goto('/');
+    const guide = page.getByRole('button', { name: 'Guide', exact: true });
+    await guide.click();
+    await page.getByRole('button', { name: 'Close guide' }).click();
+    await expect(guide).toBeFocused();
+  });
+
+  test('has no axe violations while open', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Guide', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 2, name: 'Home page' })).toBeFocused();
+    const violations = await axeViolations(page);
+    expect(summarize(violations), JSON.stringify(violations, null, 2)).toEqual([]);
   });
 });
 

@@ -57,8 +57,20 @@
   /* Shell (A11yFox demo controls and guide). Figma "Shell" collection, Light.
      Never used by the store, so the two versions stay pixel-identical. */
   --font-family-shell: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-shell-display: 'Newsreader', Georgia, serif;
+  --font-family-shell-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --shell-bg: #f4efe6;
+  --shell-surface: #fbf8f1;
+  --shell-sunken: #ddd2b8;
+  --shell-border: #d9d0bd;
+  --shell-text: #1e1b17;
+  --shell-text-muted: #5a5048;
   --shell-accent: #8c3c1f;
   --shell-on-accent: #f4efe6;
+  --shadow-sheet: 0 -8px 32px #1e1b1738;
+  --guide-width: 400px;
+  /* The dock and the sheet bar keep one set of colors in both themes. */
+  --dock-accent: #8c3c1f;
   --dock-bg: #1e1b17;
   --dock-text: #f4efe6;
   --dock-text-muted: #a8997f;
@@ -85,5 +97,20 @@
 @media (max-width: 480px) {
   :root {
     --page-padding: var(--space-3);
+  }
+}
+
+/* Guide surfaces follow the OS color scheme (Q8, Figma Shell Dark). The store
+   stays light; the dock tokens don't change. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --shell-bg: #1a1612;
+    --shell-surface: #231d17;
+    --shell-sunken: #2d2419;
+    --shell-border: #3d332a;
+    --shell-text: #f4efe6;
+    --shell-text-muted: #a8997f;
+    --shell-accent: #d4734f;
+    --shell-on-accent: #1a1612;
   }
 }
