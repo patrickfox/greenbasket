@@ -178,6 +178,15 @@ test.describe('guide panel (desktop)', () => {
     expect(header!.x + header!.width).toBeLessThanOrEqual(panel!.x);
   });
 
+  test('the inaccessible mega menu also stays beside the panel', async ({ page }) => {
+    await page.goto('/?mode=inaccessible');
+    await page.getByRole('button', { name: 'Guide', exact: true }).click();
+    await page.getByText('Shop', { exact: true }).first().click();
+    const panel = await page.getByRole('complementary', { name: 'Accessibility guide' }).boundingBox();
+    const menu = await page.getByText('Weekly Deals').locator('xpath=ancestor::*[contains(@class, "panel")][1]').boundingBox();
+    expect(menu!.x + menu!.width).toBeLessThanOrEqual(panel!.x);
+  });
+
   test('an open mega menu stays beside the panel, not over it', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Guide', exact: true }).click();
