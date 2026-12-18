@@ -13,6 +13,7 @@ export function HomePage() {
   const MegaMenu = useVariant('megaMenu');
   const Carousel = useVariant('carousel');
   const Modal = useVariant('modal');
+  const SkipLink = useVariant('skipLink');
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTab, setModalTab] = useState<'signin' | 'signup'>('signin');
@@ -30,13 +31,14 @@ export function HomePage() {
 
   return (
     <div className={styles.page}>
+      <SkipLink targetId="main" />
       <Header
         MegaMenu={MegaMenu}
         megaMenuProps={megaMenuProps}
         onSignInClick={handleSignInClick}
       />
 
-      <main>
+      <main id="main" tabIndex={-1}>
         <PromoBanner />
 
         <CarouselSection

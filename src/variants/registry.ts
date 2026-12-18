@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import type { CarouselProps, MegaMenuProps, ModalProps } from '../types';
+import type { CarouselProps, MegaMenuProps, ModalProps, SkipLinkProps } from '../types';
 import type { Mode } from '../mode/resolveMode';
 import { useMode } from '../mode/ModeProvider';
 import { PopoverMegaMenu } from './megamenu/accessible/PopoverMegaMenu';
@@ -10,6 +10,8 @@ import { DialogModal } from './modal/accessible/DialogModal';
 import { CustomModal } from './modal/inaccessible/CustomModal';
 import { ProductCardV1 } from './product-card/accessible/ProductCardV1';
 import { ProductCardV2 } from './product-card/inaccessible/ProductCardV2';
+import { SkipLink } from './skiplink/accessible/SkipLink';
+import { NoSkipLink } from './skiplink/inaccessible/NoSkipLink';
 
 type Pair<P> = Record<Mode, ComponentType<P>>;
 type ProductCardProps = Parameters<typeof ProductCardV1>[0];
@@ -19,6 +21,7 @@ interface VariantProps {
   carousel: CarouselProps;
   modal: ModalProps;
   productCard: ProductCardProps;
+  skipLink: SkipLinkProps;
 }
 
 export type VariantId = keyof VariantProps;
@@ -36,6 +39,7 @@ export const variants: { [K in VariantId]: Pair<VariantProps[K]> } = {
   carousel: { accessible: EmblaCarousel, inaccessible: SwiperCarousel },
   modal: { accessible: DialogModal, inaccessible: CustomModal },
   productCard: { accessible: ProductCardV1, inaccessible: ProductCardV2 },
+  skipLink: { accessible: SkipLink, inaccessible: NoSkipLink },
 };
 
 /** The implementation of `id` for the current mode. */

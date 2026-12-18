@@ -44,12 +44,14 @@
   margin: 0;
   background: transparent;
 
-  /* Position using CSS Anchor Positioning */
+  /* Position using CSS Anchor Positioning. A popover sits in the top layer,
+     above everything, so it must stop where the store stops: when the guide
+     panel is open, --guide-inset is its width. */
   position: fixed;
   top: anchor(bottom);
   left: 0;
-  right: 0;
-  width: 100vw;
+  right: var(--guide-inset, 0px);
+  width: auto;
   max-width: var(--page-width);
   margin-inline: auto;
 

@@ -27,6 +27,24 @@ test('carousel arrows keep their names after a resize', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Previous Fresh Fruits' })).toBeAttached();
 });
 
+test.describe('skip link', () => {
+  test('is the first Tab stop and moves focus to the main content', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.press('Tab');
+    const link = page.getByRole('link', { name: 'Skip to main content' });
+    await expect(link).toBeFocused();
+    await expect(link).toBeInViewport();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('main')).toBeFocused();
+  });
+
+  test('is missing in the inaccessible version', async ({ page }) => {
+    await page.goto('/?mode=inaccessible');
+    await expect(page.getByRole('heading', { name: 'Fresh Fruits' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Skip to main content' })).toHaveCount(0);
+  });
+});
+
 test.describe('mode switch', () => {
   test('defaults to accessible with a clean URL', async ({ page }) => {
     await page.goto('/');
@@ -158,6 +176,17 @@ test.describe('guide panel (desktop)', () => {
     const header = await page.locator('header').first().boundingBox();
     const panel = await page.getByRole('complementary', { name: 'Accessibility guide' }).boundingBox();
     expect(header!.x + header!.width).toBeLessThanOrEqual(panel!.x);
+  });
+
+  test('an open mega menu stays beside the panel, not over it', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Guide', exact: true }).click();
+    await page.locator('button[popovertarget]').first().click();
+    const menu = page.locator('[popover]:popover-open');
+    await expect(menu).toBeVisible();
+    const menuBox = await menu.boundingBox();
+    const panel = await page.getByRole('complementary', { name: 'Accessibility guide' }).boundingBox();
+    expect(menuBox!.x + menuBox!.width).toBeLessThanOrEqual(panel!.x);
   });
 
   test('has no axe violations while open', async ({ page }) => {

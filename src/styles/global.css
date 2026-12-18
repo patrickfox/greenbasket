@@ -65,9 +65,10 @@ ol {
   border: 0;
 }
 
-/* Keep the floating dock from covering the end of the page or a focused
-   element (WCAG 2.4.11). */
+/* Keep the sticky header and the floating dock from covering a focused
+   element or a skip link's target (WCAG 2.4.11). */
 html {
+  scroll-padding-top: calc(var(--header-top-height) + var(--header-nav-height));
   scroll-padding-bottom: calc(var(--dock-height) + var(--dock-offset));
 }
 
