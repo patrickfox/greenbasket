@@ -18,3 +18,8 @@
 .skipLink:focus {
   transform: none;
 }
+
+/* The shared green ring would vanish against the green header. */
+.skipLink:focus-visible {
+  outline-color: var(--color-white);
+}
