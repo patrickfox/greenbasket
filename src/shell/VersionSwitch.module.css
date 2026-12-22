@@ -1,0 +1,89 @@
+/* Figma: Shell/Mode Switch (24:40). Same colors in both guide themes: it sits
+   on the dark dock or the dark sheet bar (Q8). */
+.switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  float: left;
+  padding: 0;
+  color: var(--dock-text-muted);
+  font-size: 12px;
+}
+
+.options {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--dock-text-muted);
+  border-radius: var(--radius-full);
+}
+
+.option {
+  position: relative;
+  display: flex;
+}
+
+/* The native radio stays in place (keyboard and AT operable); it's visually
+   replaced by the segment after it. */
+.radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segment {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  color: var(--dock-text);
+  font-size: 14px;
+}
+
+.radio:checked + .segment {
+  background: var(--dock-selected-bg);
+  color: var(--dock-selected-text);
+}
+
+.radio:checked + .segment[data-value='inaccessible'] {
+  background: var(--dock-warn);
+}
+
+.warnIcon {
+  display: none;
+}
+
+.radio:checked + .segment .warnIcon {
+  display: inline-block;
+}
+
+.radio:focus-visible + .segment {
+  outline: 2px solid var(--dock-text);
+  outline-offset: 2px;
+}
+
+/* Under 380px (down to 320px, WCAG 1.4.10) the switch doesn't fit once the
+   warning icon shows: tighten the segments (Figma Shell/Dock Size=Narrow). */
+@media (max-width: 379.98px) {
+  .segment {
+    padding-inline: var(--space-2);
+  }
+}
+
+/* Backgrounds are dropped in forced colors, so mark the selected option. */
+@media (forced-colors: active) {
+  .radio:checked + .segment {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

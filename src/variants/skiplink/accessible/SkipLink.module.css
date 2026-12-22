@@ -1,0 +1,25 @@
+.skipLink {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 150;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-white);
+  color: var(--color-primary);
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-menu);
+  text-decoration: underline;
+  /* Off screen until focused. Moving it, rather than clipping it, keeps the
+     focus ring and shadow intact when it appears. */
+  transform: translateY(calc(-100% - var(--space-4)));
+}
+
+.skipLink:focus {
+  transform: none;
+}
+
+/* The shared green ring would vanish against the green header. */
+.skipLink:focus-visible {
+  outline-color: var(--color-white);
+}

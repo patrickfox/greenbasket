@@ -1,12 +1,17 @@
 import { Outlet } from 'react-router';
+import { GuidePanel } from '../guide/GuidePanel';
 import { ModeProvider } from '../mode/ModeProvider';
-import { ShellBar } from '../shell/ShellBar';
+import { Dock } from '../shell/Dock';
+import { ShellProvider } from '../shell/ShellProvider';
 
 export function RootLayout() {
   return (
     <ModeProvider>
-      <ShellBar />
-      <Outlet />
+      <ShellProvider>
+        <Outlet />
+        <Dock />
+        <GuidePanel />
+      </ShellProvider>
     </ModeProvider>
   );
 }

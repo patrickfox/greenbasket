@@ -64,3 +64,27 @@ ol {
   white-space: nowrap;
   border: 0;
 }
+
+/* Keep the sticky header and the floating dock from covering a focused
+   element or a skip link's target (WCAG 2.4.11). */
+html {
+  scroll-padding-top: calc(var(--header-top-height) + var(--header-nav-height));
+  scroll-padding-bottom: calc(var(--dock-height) + var(--dock-offset));
+}
+
+body {
+  padding-bottom: calc(var(--dock-height) + var(--dock-offset));
+}
+
+/* From 960px the open guide panel pushes the store narrower; nothing is
+   covered (GuidePanel sets data-guide-open). The dock re-centers over the
+   store through the same inset. */
+@media (min-width: 960px) {
+  html[data-guide-open] {
+    --guide-inset: var(--guide-width);
+  }
+
+  body {
+    padding-right: var(--guide-inset, 0px);
+  }
+}

@@ -43,8 +43,10 @@
   position: fixed;
   top: calc(var(--header-top-height) + var(--header-nav-height));
   left: 0;
-  right: 0;
-  width: 100%;
+  /* Layout only, not a teaching failure: stop where the store stops when the
+     guide panel is open, to match the accessible version. */
+  right: var(--guide-inset, 0px);
+  width: auto;
   max-width: var(--page-width);
   margin-inline: auto;
   background: var(--color-white);

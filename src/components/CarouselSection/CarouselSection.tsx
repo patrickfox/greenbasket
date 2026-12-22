@@ -19,7 +19,7 @@ export function CarouselSection({ title, Carousel, carouselProps }: CarouselSect
           <a href="#" className={styles.viewAll} aria-label={`View all ${title}`}>View all</a>
         </div>
       </div>
-      <div className={styles.carouselWrap}>
+      <div className={styles.carouselWrap} data-guide-target="carousel">
         <Carousel {...carouselProps} />
       </div>
     </section>

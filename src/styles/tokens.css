@@ -53,6 +53,46 @@
   --header-nav-height: 48px;
   --page-width: 1440px;
   --page-padding: var(--space-10);
+
+  /* Shell (A11yFox demo controls and guide). Figma "Shell" collection, Light.
+     Never used by the store, so the two versions stay pixel-identical. */
+  --font-family-shell: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-shell-display: 'Newsreader', Georgia, serif;
+  --font-family-shell-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --shell-bg: #f4efe6;
+  --shell-surface: #fbf8f1;
+  --shell-sunken: #ddd2b8;
+  --shell-border: #d9d0bd;
+  --shell-text: #1e1b17;
+  --shell-text-muted: #5a5048;
+  --shell-accent: #8c3c1f;
+  --shell-on-accent: #f4efe6;
+  --shadow-sheet: 0 -8px 32px #1e1b1738;
+  --guide-width: 400px;
+  /* The dock and the sheet bar keep one set of colors in both themes. */
+  --dock-accent: #8c3c1f;
+  --shell-border-strong: #8c8273;
+  --shell-success: #2f5740;
+  --shell-success-soft: #ebebe3;
+  --highlight-ring: #8c3c1f;
+  --highlight-ring-inner: #fbf8f1;
+  --highlight-label-bg: #8c3c1f;
+  --highlight-label-text: #f4efe6;
+  --dock-bg: #1e1b17;
+  --dock-text: #f4efe6;
+  --dock-text-muted: #a8997f;
+  --dock-selected-bg: #f4efe6;
+  --dock-selected-text: #1e1b17;
+  --dock-warn: #c9963d;
+  --shadow-dock: 0 1px 3px #1e1b1733, 0 8px 24px #1e1b1747;
+  --dock-height: 53px;
+  --dock-offset: var(--space-6);
+}
+
+@media (max-width: 479.98px) {
+  :root {
+    --dock-offset: var(--space-4);
+  }
 }
 
 @media (max-width: 768px) {
@@ -64,5 +104,22 @@
 @media (max-width: 480px) {
   :root {
     --page-padding: var(--space-3);
+  }
+}
+
+/* Guide surfaces follow the OS color scheme (Q8, Figma Shell Dark). The store
+   stays light; the dock tokens don't change. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --shell-bg: #1a1612;
+    --shell-surface: #231d17;
+    --shell-sunken: #2d2419;
+    --shell-border: #3d332a;
+    --shell-text: #f4efe6;
+    --shell-text-muted: #a8997f;
+    --shell-accent: #d4734f;
+    --shell-on-accent: #1a1612;
+    --shell-success: #6fa482;
+    --shell-success-soft: #292820;
   }
 }

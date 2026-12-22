@@ -1,0 +1,114 @@
+/* Figma: Shell/Dock (24:112) and Shell/Guide Button (24:51). The shell uses
+   the A11yFox look, not the store brand, so the demo controls read as
+   separate from the store being demonstrated. The dock keeps one set of
+   colors in both guide themes (Q8). */
+.dock {
+  position: fixed;
+  bottom: var(--dock-offset);
+  /* Centered over the store with auto margins, not left: 50% + translate:
+     that caps a fixed element's shrink-to-fit width at half the viewport and
+     squeezes the switch on phones. The right inset makes room for the open
+     guide panel. */
+  left: 0;
+  right: var(--guide-inset, 0px);
+  width: fit-content;
+  margin-inline: auto;
+  /* Above the sticky header (100) and the mega menu (200), below modal
+     overlays (500), so an open dialog covers the dock the same way in both
+     versions: native <dialog> uses the top layer, the custom one z-index. */
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--dock-bg);
+  color: var(--dock-text);
+  box-shadow: var(--shadow-dock);
+  font-family: var(--font-family-shell);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 24px;
+  background: var(--dock-text-muted);
+  opacity: 0.5;
+}
+
+.guideButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4) var(--space-2) 14px;
+  border: 1px solid var(--dock-text-muted);
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--dock-text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.guideButton[aria-expanded='true'] {
+  border-color: transparent;
+  background: var(--dock-accent);
+}
+
+.guideButton:focus-visible {
+  outline: 2px solid var(--dock-text);
+  outline-offset: 2px;
+}
+
+/* Below 960px the open guide is a bottom sheet whose top bar holds the
+   version switch, so the dock steps aside. */
+@media (max-width: 959.98px) {
+  .dock[data-guide-open] {
+    display: none;
+  }
+}
+
+/* Compact (Figma Size=Compact): no visible legend; the fieldset's aria-label
+   keeps the group named "Version" (Q9). */
+@media (max-width: 479.98px) {
+  .dock {
+    gap: var(--space-2);
+    padding-left: var(--space-2);
+  }
+
+  .switch legend,
+  .divider {
+    display: none;
+  }
+}
+
+/* Narrow (Figma Size=Narrow, under 380px down to 320px for WCAG 1.4.10):
+   tighter padding and no book icon. The button's name stays "Guide". */
+@media (max-width: 379.98px) {
+  .dock {
+    gap: var(--space-1);
+    padding-inline: var(--space-1);
+  }
+
+  .guideButton {
+    padding-inline: var(--space-3);
+  }
+
+  .guideIcon {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .dock {
+    border: 1px solid CanvasText;
+  }
+
+  .guideButton[aria-expanded='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

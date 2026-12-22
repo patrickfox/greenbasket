@@ -63,3 +63,8 @@ export interface ModalProps {
   onClose: () => void;
   initialTab: 'signin' | 'signup';
 }
+
+export interface SkipLinkProps {
+  /** id of the element the link jumps to, usually the main landmark. */
+  targetId: string;
+}

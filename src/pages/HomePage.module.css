@@ -7,3 +7,9 @@
 .page main {
   flex: 1;
 }
+
+/* main takes focus only as the skip link's target; it isn't a control, so
+   no focus ring. */
+.page main:focus {
+  outline: none;
+}

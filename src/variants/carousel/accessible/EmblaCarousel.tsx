@@ -63,14 +63,23 @@ export function EmblaCarousel({ products, title }: CarouselProps) {
 
   useEffect(() => {
     if (!emblaApi) return;
-    const a11y = emblaApi.plugins().accessibility;
-    if (!a11y) return;
-    if (prevButtonRef.current && nextButtonRef.current) {
-      a11y.setupPrevAndNextButtons(prevButtonRef.current, nextButtonRef.current);
-    }
-    if (liveRegionRef.current) {
-      a11y.setupLiveRegion(liveRegionRef.current);
-    }
+    const connect = () => {
+      const a11y = emblaApi.plugins().accessibility;
+      if (!a11y) return;
+      if (prevButtonRef.current && nextButtonRef.current) {
+        a11y.setupPrevAndNextButtons(prevButtonRef.current, nextButtonRef.current);
+      }
+      if (liveRegionRef.current) {
+        a11y.setupLiveRegion(liveRegionRef.current);
+      }
+    };
+    connect();
+    // A resize re-initialises Embla, and the plugin restores the buttons'
+    // original attributes, which drops their names. Connect them again.
+    emblaApi.on('reinit', connect);
+    return () => {
+      emblaApi.off('reinit', connect);
+    };
   }, [emblaApi]);
 
   useEffect(() => {
